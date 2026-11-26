@@ -1,0 +1,311 @@
+{
+  "name": "zovo-orc-viewer",
+  "displayName": "Apache ORC File Viewer",
+  "description": "Open Apache ORC binary files in VS Code: protobuf postscript/footer reader, nested schema tree, stripe offsets and column stats, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/orc-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/orc-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/orc-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "orc",
+    "apache-orc",
+    "hive",
+    "spark",
+    "columnar",
+    "data-engineering",
+    "parquet",
+    "schema"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-orc.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-orc.viewer",
+        "displayName": "Apache ORC File Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.orc"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoOrc.openWith",
+        "title": "Open in Apache ORC File Viewer",
+        "category": "Apache ORC File Viewer",
+        "icon": "$(database)"
+      },
+      {
+        "command": "zovoOrc.openSample",
+        "title": "Open the Sample Apache ORC File",
+        "category": "Apache ORC File Viewer"
+      },
+      {
+        "command": "zovoOrc.openWalkthrough",
+        "title": "Get Started",
+        "category": "Apache ORC File Viewer"
+      },
+      {
+        "command": "zovoOrc.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Apache ORC File Viewer"
+      },
+      {
+        "command": "zovoOrc.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Apache ORC File Viewer"
+      },
+      {
+        "command": "zovoOrc.auditOrc",
+        "title": "Audit ORC compression and stripe health (Pro, 1 free try)",
+        "category": "Apache ORC File Viewer"
+      },
+      {
+        "command": "zovoOrc.diffSchemas",
+        "title": "Compare schemas and row counts of two ORC files (Pro, 1 free try)",
+        "category": "Apache ORC File Viewer"
+      },
+      {
+        "command": "zovoOrc.exportMetadata",
+        "title": "Export ORC schema and stripe report to CSV and Markdown (Pro, 1 free try)",
+        "category": "Apache ORC File Viewer"
+      },
+      {
+        "command": "zovoOrc.zovoPro.auditOrc",
+        "title": "Zovo Pro: Audit ORC compression and stripe health"
+      },
+      {
+        "command": "zovoOrc.zovoPro.diffSchemas",
+        "title": "Zovo Pro: Compare schemas and row counts of two ORC files"
+      },
+      {
+        "command": "zovoOrc.zovoPro.exportMetadata",
+        "title": "Zovo Pro: Export ORC schema and stripe report to CSV and Markdown"
+      },
+      {
+        "command": "zovoOrc.zovoTitle.auditOrc",
+        "title": "Zovo Pro: Audit ORC compression and stripe health"
+      },
+      {
+        "command": "zovoOrc.zovoTitle.diffSchemas",
+        "title": "Zovo Pro: Compare schemas and row counts of two ORC files"
+      },
+      {
+        "command": "zovoOrc.zovoTitle.exportMetadata",
+        "title": "Zovo Pro: Export ORC schema and stripe report to CSV and Markdown"
+      },
+      {
+        "command": "zovoOrc.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOrc.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOrc.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOrc.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOrc.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOrc.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOrc.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoOrc.zovoTitle.auditOrc",
+          "when": "activeCustomEditorId == 'zovo-orc.viewer' && config.zovoOrc.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoOrc.zovoTitle.diffSchemas",
+          "when": "activeCustomEditorId == 'zovo-orc.viewer' && config.zovoOrc.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoOrc.zovoTitle.exportMetadata",
+          "when": "activeCustomEditorId == 'zovo-orc.viewer' && config.zovoOrc.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoOrc.openWith",
+          "when": "resourceFilename =~ /\\.orc$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoOrc.zovoPro.auditOrc",
+          "when": "resourceFilename =~ /\\.orc$/i && !explorerResourceIsFolder && config.zovoOrc.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoOrc.zovoPro.diffSchemas",
+          "when": "resourceFilename =~ /\\.orc$/i && !explorerResourceIsFolder && config.zovoOrc.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoOrc.zovoPro.exportMetadata",
+          "when": "resourceFilename =~ /\\.orc$/i && !explorerResourceIsFolder && config.zovoOrc.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoOrc.auditOrc",
+          "when": "config.zovoOrc.showProTools"
+        },
+        {
+          "command": "zovoOrc.diffSchemas",
+          "when": "config.zovoOrc.showProTools"
+        },
+        {
+          "command": "zovoOrc.exportMetadata",
+          "when": "config.zovoOrc.showProTools"
+        },
+        {
+          "command": "zovoOrc.zovoPro.auditOrc",
+          "when": "false"
+        },
+        {
+          "command": "zovoOrc.zovoPro.diffSchemas",
+          "when": "false"
+        },
+        {
+          "command": "zovoOrc.zovoPro.exportMetadata",
+          "when": "false"
+        },
+        {
+          "command": "zovoOrc.zovoTitle.auditOrc",
+          "when": "false"
+        },
+        {
+          "command": "zovoOrc.zovoTitle.diffSchemas",
+          "when": "false"
+        },
+        {
+          "command": "zovoOrc.zovoTitle.exportMetadata",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Apache ORC File Viewer",
+      "properties": {
+        "zovoOrc.maxFileMB": {
+          "type": "number",
+          "default": 64,
+          "minimum": 1,
+          "maximum": 512,
+          "description": "Binary ORC files up to this size open in the Apache ORC File Viewer."
+        },
+        "zovoOrc.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Schema columns shown on one page of the ORC table."
+        },
+        "zovoOrc.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (ORC health audit, schema diff and metadata export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoOrc.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 ORC files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoOrc.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.orcview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoOrc.start",
+        "title": "Get started with the Apache ORC File Viewer",
+        "description": "Inspect Apache ORC binary files in VS Code: protobuf postscript and footer reader, nested schema tree, stripe statistics and health checks, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an Apache ORC file",
+            "description": "Click any *.orc file in the Explorer, or run Open in Apache ORC File Viewer.\n[Open the sample Apache ORC file](command:zovoOrc.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An Apache ORC binary file open in the viewer showing schema columns, column min/max statistics, stripe layout and compression metadata."
+            },
+            "completionEvents": [
+              "onCommand:zovoOrc.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
